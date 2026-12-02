@@ -196,6 +196,7 @@
       this.card.appendChild(el('div', { class: 'mtw-map__card-body' }, [
         el('div', { class: 'mtw-map__meta mtw-map__meta--accent' }, [el('span', { class: 'mtw-map__swatch', style: 'background:' + t.c + ';border-color:' + (t.b === '#FFFFFF' ? t.c : t.b) }), el('span', { text: sel.where })]),
         el('h2', { class: 'mtw-map__title', text: sel.t }),
+        sel.dk ? el('p', { class: 'mtw-map__dek', text: sel.dk }) : null,
         el('div', { class: 'mtw-map__meta', text: sel.p + (sel.date ? ' · ' + sel.date : '') }),
         el('div', { class: 'mtw-map__meta mtw-map__meta--accent', text: sel.tp.join(' · ') }),
         sel.live
