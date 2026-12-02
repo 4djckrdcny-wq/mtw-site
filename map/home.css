@@ -18,11 +18,11 @@
 .mtw-home .mtw-home__h1, .mtw-home .mtw-home__h2, .mtw-home .mtw-home__h3, .mtw-home .mtw-home__h4 {
   font-family: var(--h-head) !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: 0 !important; line-height: .95 !important; margin: 0 !important;
 }
-.mtw-home .mtw-home__h1 { font-size: clamp(64px, 11vw, 168px) !important; color: var(--h-white) !important; }
-.mtw-home .mtw-home__h2 { font-size: clamp(40px, 5vw, 64px) !important; color: var(--h-black) !important; }
+.mtw-home .mtw-home__h1 { font-size: clamp(52px, 7vw, 72px) !important; color: var(--h-white) !important; }
+.mtw-home .mtw-home__h2 { font-size: clamp(36px, 4.4vw, 56px) !important; color: var(--h-black) !important; }
 .mtw-home .mtw-home__h3 { font-size: clamp(28px, 2.6vw, 36px) !important; color: var(--h-black) !important; }
 .mtw-home .mtw-home__h4 { font-size: 24px !important; color: var(--h-black) !important; }
-.mtw-home .mtw-home__lede { font-family: var(--h-body) !important; font-weight: 300; font-size: clamp(17px, 1.6vw, 20px) !important; line-height: 1.55 !important; letter-spacing: .025em; color: var(--h-white) !important; max-width: 600px; margin: 22px 0 32px !important; }
+.mtw-home .mtw-home__lede { font-family: var(--h-body) !important; font-weight: 300; font-size: 18px !important; line-height: 1.6 !important; letter-spacing: .025em; color: var(--h-white) !important; max-width: 600px; margin: 22px 0 32px !important; }
 .mtw-home .mtw-home__meta, .mtw-home .mtw-home__place, .mtw-home .mtw-home__price, .mtw-home .mtw-home__more {
   font-family: var(--h-sub) !important; text-transform: uppercase; letter-spacing: .03em !important; font-size: 12px !important; line-height: 1.4 !important; margin: 0 !important; color: var(--h-muted) !important;
 }
@@ -34,7 +34,10 @@
 
 /* buttons */
 .mtw-home__btns { display: flex; flex-wrap: wrap; gap: 14px; }
-.mtw-home .mtw-home__btn { display: inline-block; font-family: var(--h-head) !important; font-weight: 600; text-transform: uppercase; letter-spacing: 0; font-size: 22px; line-height: 1; padding: 16px 28px; transition: background .15s ease, color .15s ease; }
+.mtw-home .mtw-home__btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--h-head) !important; font-weight: 600; text-transform: uppercase; letter-spacing: 0; font-size: 22px; line-height: 1; padding: 16px 28px; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.mtw-home .mtw-home__btn::after { content: '→'; font-family: var(--h-sub); font-size: .8em; transition: transform .2s ease; }
+.mtw-home .mtw-home__btn:hover { transform: translateY(-2px); }
+.mtw-home .mtw-home__btn:hover::after { transform: translateX(4px); }
 .mtw-home .mtw-home__btn--sky { background: var(--h-sky); color: var(--h-black) !important; }
 .mtw-home .mtw-home__btn--sky:hover { background: var(--h-white); }
 .mtw-home .mtw-home__btn--ghost { border: 2px solid var(--h-white); color: var(--h-white) !important; padding: 14px 26px; }
@@ -87,3 +90,10 @@
 .fluid-engine:has(#mtw-home) { display: block !important; }
 .fe-block:has(#mtw-home) { grid-area: auto !important; width: 100% !important; }
 .sqs-block:has(#mtw-home), .sqs-block:has(#mtw-home) .sqs-block-content { padding: 0 !important; }
+
+/* Phones: product rows become a swipeable rail (Dec 2, 2026) */
+@media (max-width: 767px) {
+  .mtw-home__rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--h-pad); gap: 16px; margin: 0 calc(-1 * var(--h-pad)); padding: 0 var(--h-pad) 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .mtw-home__rail::-webkit-scrollbar { display: none; }
+  .mtw-home__rail > * { flex: 0 0 72%; scroll-snap-align: start; }
+}

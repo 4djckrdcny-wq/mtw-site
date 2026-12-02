@@ -74,7 +74,6 @@
     root.innerHTML = '';
     root.classList.add('mtw-teaser');
     root.appendChild(el('div', { class: 'mtw-teaser__copy' }, [
-      el('p', { class: 'mtw-teaser__kicker', text: 'The Map' }),
       el('h2', { class: 'mtw-teaser__title', text: 'Every Story Has a Place.' }),
       el('p', { class: 'mtw-teaser__body', text: root.getAttribute('data-body') || 'From Kennebec whitewater to the lights of Penobscot Bay, find our stories by where they happened, and filter by what you love to do.' }),
       el('div', { class: 'mtw-teaser__stats' }, [

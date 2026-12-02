@@ -39,7 +39,7 @@
   }
   function head(kicker, title, link, linkText) {
     return el('div', { class: 'mtw-home__head' }, [
-      el('div', {}, [el('p', { class: 'mtw-home__kicker', text: kicker }), el('h2', { class: 'mtw-home__h2', text: title })]),
+      el('h2', { class: 'mtw-home__h2', text: title }),
       link ? el('a', { class: 'mtw-home__more', href: link, text: linkText }) : null
     ]);
   }
@@ -51,8 +51,7 @@
       img ? el('img', { class: 'mtw-home__hero-img', src: sized(img, 2500), alt: '', fetchpriority: 'high', style: 'object-position:' + (root.getAttribute('data-hero-focus') || 'center 22%') }) : null,
       el('div', { class: 'mtw-home__hero-shade' }),
       el('div', { class: 'mtw-home__hero-copy' }, [
-        el('p', { class: 'mtw-home__kicker mtw-home__kicker--light', text: 'Stories and Photography From Across Maine' }),
-        el('h1', { class: 'mtw-home__h1', text: 'Make Maine Yours.' }),
+                el('h1', { class: 'mtw-home__h1', text: 'Make Maine Yours.' }),
         el('p', { class: 'mtw-home__lede', text: root.getAttribute('data-lede') || 'Maine the Way is an independent guide to the coast and the woods — stories, guides, and goods made by people who live here, for people who want to know this place, not just pass through it.' }),
         el('div', { class: 'mtw-home__btns' }, [
           el('a', { class: 'mtw-home__btn mtw-home__btn--sky', href: map, text: 'Explore the Map' }),
@@ -100,13 +99,13 @@
     if (print.length) out.appendChild(el('section', { class: 'mtw-home__section mtw-home__section--white mtw-home__section--print' }, [
       el('div', { class: 'mtw-home__wrap' }, [
         head('In Print', 'The Print Archive', '/shop', 'Shop All Issues →'),
-        el('div', { class: 'mtw-home__grid mtw-home__grid--4' }, print.map(product))
+        el('div', { class: 'mtw-home__grid mtw-home__grid--4 mtw-home__rail' }, print.map(product))
       ])
     ]));
     if (goods.length) out.appendChild(el('section', { class: 'mtw-home__section mtw-home__section--white' }, [
       el('div', { class: 'mtw-home__wrap' }, [
         head('Goods', 'From the Shop', '/shop', 'Visit the Shop →'),
-        el('div', { class: 'mtw-home__grid mtw-home__grid--4' }, goods.map(product))
+        el('div', { class: 'mtw-home__grid mtw-home__grid--4 mtw-home__rail' }, goods.map(product))
       ])
     ]));
     return out;

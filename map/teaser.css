@@ -15,10 +15,10 @@
 .mtw-teaser__kicker { font-size: 14px; color: var(--t-seagrass); margin-bottom: 14px; }
 .mtw-teaser .mtw-teaser__title {
   font-family: var(--t-head) !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: 0 !important;
-  line-height: .95 !important; font-size: clamp(44px, 6vw, 76px) !important; color: var(--t-white) !important; margin: 0 0 22px;
+  line-height: .95 !important; font-size: clamp(40px, 5vw, 64px) !important; color: var(--t-white) !important; margin: 0 0 22px;
 }
 .mtw-teaser .mtw-teaser__body {
-  font-family: var(--t-body) !important; font-weight: 300; letter-spacing: .025em; font-size: clamp(16px, 1.4vw, 19px) !important;
+  font-family: var(--t-body) !important; font-weight: 300; letter-spacing: .025em; font-size: 18px !important;
   line-height: 1.6; color: var(--t-smoke) !important; margin: 0 0 30px; max-width: 520px;
 }
 .mtw-teaser__stats { display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 34px; }
@@ -27,9 +27,11 @@
 .mtw-teaser .mtw-teaser__btn {
   display: inline-block; font-family: var(--t-head) !important; font-weight: 600; text-transform: uppercase; letter-spacing: 0;
   font-size: 22px; line-height: 1; text-decoration: none !important; background: var(--t-seagrass); color: var(--t-black) !important;
-  padding: 16px 28px; transition: background .15s ease;
+  padding: 16px 28px; transition: background .2s ease, transform .2s ease;
 }
-.mtw-teaser .mtw-teaser__btn:hover { background: var(--t-white); }
+.mtw-teaser .mtw-teaser__btn:hover { background: var(--t-white); transform: translateY(-2px); }
+.mtw-teaser .mtw-teaser__btn::after { content: '→'; margin-left: 10px; font-family: var(--t-sub); font-size: .8em; display: inline-block; transition: transform .2s ease; }
+.mtw-teaser .mtw-teaser__btn:hover::after { transform: translateX(4px); }
 .mtw-teaser__map { display: block; text-decoration: none !important; max-width: 520px; justify-self: center; width: 100%; }
 .mtw-teaser__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .mtw-teaser__maine { fill: var(--t-white); stroke: none; }
