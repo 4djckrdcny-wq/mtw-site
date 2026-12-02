@@ -1,0 +1,66 @@
+{
+ "shop_base": "https://mainetheway.com/shop/p/",
+ "checked": "2026-12-02",
+ "issues": {
+  "Issue 01": {
+   "slug": "issue-01-winter",
+   "in_stock": true
+  },
+  "Issue 02": {
+   "slug": "issue-02-spring",
+   "in_stock": true
+  },
+  "Issue 03": {
+   "slug": "issue-03-summer",
+   "in_stock": true
+  },
+  "Issue 04": {
+   "slug": "issue-04-fall",
+   "in_stock": true
+  },
+  "Issue 05": {
+   "slug": "issue-05-mountains",
+   "in_stock": true
+  },
+  "Issue 06": {
+   "slug": "issue-06-inland-waters",
+   "in_stock": false
+  },
+  "Issue 07": {
+   "slug": "issue-07-oceans",
+   "in_stock": false
+  },
+  "Issue 08": {
+   "slug": "issue-08-forests",
+   "in_stock": false
+  },
+  "Issue 09": {
+   "slug": "issue-09-south",
+   "in_stock": true
+  },
+  "Issue 10": {
+   "slug": "issue-10-west",
+   "in_stock": true
+  },
+  "Issue 11": {
+   "slug": "issue-11-north",
+   "in_stock": true
+  },
+  "Issue 12": {
+   "slug": "issue-12-east",
+   "in_stock": true
+  },
+  "Bicentennial Edition": {
+   "slug": "bicentennial-edition",
+   "in_stock": false
+  },
+  "Guidebook 01": {
+   "slug": "guidebook-01-outdoor-recreation",
+   "in_stock": true
+  },
+  "Series One": {
+   "slug": "year-one-issues-01-through-04",
+   "in_stock": true
+  }
+ }
+}

@@ -1,0 +1,82 @@
+/* MTW Story Map — brand colors from Basecamp/Brand Guide.md.
+   Fonts: on Squarespace these come from Adobe Fonts; the fallbacks are for the local preview. */
+.mtw-map {
+  --mtw-black: #131316; --mtw-white: #FFFFFF; --mtw-wispy: #F4F4F4; --mtw-smoke: #E5E5E8;
+  --mtw-sky: #D7E2F2; --mtw-blueberry: #4C648E; --mtw-midnight: #283344; --mtw-seagrass: #D6D6AA;
+  --mtw-pine: #2C3529; --mtw-muted: #5E6470;
+  --mtw-head: "proxima-nova-extra-condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --mtw-sub: "courier-prime", "Courier Prime", "Courier New", monospace;
+  --mtw-body: "gibson", "Figtree", "Gill Sans", sans-serif;
+  font-family: var(--mtw-body); letter-spacing: .025em; color: var(--mtw-black);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.mtw-map *, .mtw-map *::before, .mtw-map *::after { box-sizing: border-box; }
+.mtw-map button { font: inherit; letter-spacing: inherit; cursor: pointer; }
+.mtw-map__controls { display: flex; flex-direction: column; gap: 10px; }
+.mtw-map__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.mtw-map__chip {
+  min-height: 40px; padding: 6px 14px; border: 1.5px solid var(--mtw-midnight); background: transparent; color: var(--mtw-midnight);
+  font-family: var(--mtw-sub) !important; text-transform: uppercase; letter-spacing: .03em; font-size: 12px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.mtw-map__chip.is-on { background: var(--mtw-midnight); color: var(--mtw-white); }
+.mtw-map__chip--type { min-height: 44px; font-size: 13px; border-color: var(--mtw-black); background: var(--mtw-white); color: var(--mtw-black); }
+.mtw-map__chip--type.is-on { background: var(--mtw-black); }
+.mtw-map__swatch { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid transparent; }
+.mtw-map__chip--type:first-child .mtw-map__swatch { border-color: currentColor; }
+.mtw-map__body { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.mtw-map__panel { flex: 999 1 600px; min-width: 0; background: var(--mtw-white); border: 1px solid var(--mtw-smoke); }
+.mtw-map__views { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--mtw-smoke); }
+.mtw-map__view {
+  flex: 1 1 auto; min-height: 44px; padding: 8px 12px; border: 0; border-bottom: 3px solid transparent; background: transparent;
+  color: var(--mtw-muted); font-family: var(--mtw-sub) !important; text-transform: uppercase; font-size: 12px; letter-spacing: .03em;
+}
+.mtw-map__view.is-on { color: var(--mtw-black); border-bottom-color: var(--mtw-blueberry); }
+.mtw-map__stage { position: relative; width: 100%; aspect-ratio: 808 / 760; overflow: hidden; background: var(--mtw-sky); }
+.mtw-map__stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mtw-map__neighbors { fill: var(--mtw-smoke); stroke: var(--mtw-white); stroke-width: 1; stroke-linejoin: round; }
+.mtw-map__maine { fill: var(--mtw-white); stroke: var(--mtw-midnight); stroke-width: 1.1; stroke-linejoin: round; }
+.mtw-map__lakes { fill: var(--mtw-sky); stroke: #B5C4DC; stroke-width: .6; }
+.mtw-map__rivers { fill: none; stroke: #B5C4DC; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.mtw-map__overlay { position: absolute; inset: 0; }
+.mtw-map__area, .mtw-map__town span, .mtw-map__coords, .mtw-map__callout, .mtw-map__meta, .mtw-map__count, .mtw-map__list-place {
+  font-family: var(--mtw-sub); text-transform: uppercase; letter-spacing: .03em;
+}
+.mtw-map__area { position: absolute; transform: translate(-50%, -50%); font-size: 11px; line-height: 1.3; letter-spacing: .2em; color: var(--mtw-muted); white-space: pre; text-align: center; pointer-events: none; }
+.mtw-map__town { position: absolute; display: flex; align-items: center; gap: 4px; transform: translate(-3px, -50%); pointer-events: none; }
+.mtw-map__town.is-flipped { flex-direction: row-reverse; transform: translate(calc(-100% + 3px), -50%); }
+.mtw-map__town i { width: 5px; height: 5px; background: var(--mtw-midnight); }
+.mtw-map__town span { font-size: 10px; color: var(--mtw-midnight); white-space: nowrap; }
+.mtw-map__coords { position: absolute; right: 12px; bottom: 10px; font-size: 10px; color: var(--mtw-midnight); }
+.mtw-map__pin {
+  position: absolute; width: 12px; height: 12px; padding: 0; border-radius: 50%; border: 1.5px solid var(--mtw-white);
+  transform: translate(-50%, -50%); box-shadow: 0 1px 3px rgba(19, 19, 22, .35); z-index: 1; transition: transform .12s ease;
+}
+.mtw-map__pin:hover, .mtw-map__pin:focus-visible { transform: translate(-50%, -50%) scale(1.35); z-index: 2; }
+.mtw-map__pin.is-on { width: 24px; height: 24px; border: 3px solid var(--mtw-black); z-index: 3; }
+.mtw-map__callout {
+  position: absolute; z-index: 5; max-width: 220px; transform: translate(18px, -50%); background: var(--mtw-black); color: var(--mtw-white);
+  padding: 6px 10px; font-size: 11px; line-height: 1.35; pointer-events: none;
+}
+.mtw-map__callout.is-left { transform: translate(calc(-100% - 18px), -50%); }
+.mtw-map__aside { flex: 1 1 360px; display: flex; flex-direction: column; gap: 22px; }
+.mtw-map__card { background: var(--mtw-white); border: 1px solid var(--mtw-smoke); }
+.mtw-map__photo { aspect-ratio: 3 / 2; background: var(--mtw-sky); }
+.mtw-map__card-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.mtw-map__meta { font-size: 12px; color: var(--mtw-muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mtw-map__meta--accent { color: var(--mtw-blueberry); }
+.mtw-map__title { margin: 0; font-family: var(--mtw-head); font-weight: 600; text-transform: uppercase; letter-spacing: 0; line-height: .95; font-size: 40px; }
+.mtw-map__cta {
+  align-self: flex-start; margin-top: 6px; padding: 14px 24px; color: var(--mtw-white) !important; text-decoration: none;
+  font-family: var(--mtw-head); font-weight: 600; text-transform: uppercase; letter-spacing: 0; font-size: 20px;
+}
+.mtw-map__cta.is-off { background: var(--mtw-muted); cursor: default; }
+.mtw-map__count { font-size: 12px; color: var(--mtw-muted); margin-bottom: 8px; }
+.mtw-map__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--mtw-smoke); max-height: 420px; overflow-y: auto; }
+.mtw-map__list li { border-bottom: 1px solid var(--mtw-smoke); margin: 0; }
+.mtw-map__list button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 10px 4px; border: 0; background: transparent; text-align: left; color: var(--mtw-black); }
+.mtw-map__list button.is-on .mtw-map__list-title { font-weight: 700; }
+.mtw-map__list-title { flex: 1; font-size: 16px; }
+.mtw-map__list-place { font-size: 10px; color: var(--mtw-muted); text-align: right; }
+.mtw-map__swatch { width: 10px; height: 10px; }
+.mtw-map__chip .mtw-map__swatch { width: 12px; height: 12px; }
