@@ -2,7 +2,7 @@
  * Maine the Way — homepage sections.
  * Mount: <div id="mtw-home" data-stories="…/stories.json" data-map="/map-test"
  *             data-hero="https://images.squarespace-cdn.com/…jpg"></div>
- * Builds: hero, Latest Stories (newest Substack and blog posts from stories.json), In Print and From the Shop
+ * Builds: hero, Latest Stories (newest Substack posts from substack-latest.json), In Print and From the Shop
  * (both live from the Squarespace shop, so prices and stock stay current).
  * The map teaser is its own component (teaser.js) and sits between hero and stories.
  */
@@ -63,22 +63,17 @@
   }
 
   function stories(list, map) {
-    var per = {}, picks = [];
-    list.filter(function (s) { return (s.s === 'Substack' || s.s === 'Blog') && s.u && s.im; })
-      .sort(function (a, b) { return (b.d || '').localeCompare(a.d || ''); })
-      .forEach(function (s) {
-        if (picks.length < 3) { per[s.s] = (per[s.s] || 0) + 1; picks.push(s); }
-      });
+    // Newest Substack posts (substack-latest.json), newest first.
+    var picks = list.filter(function (s) { return s.u && s.im; })
+      .sort(function (a, b) { return (b.d || '').localeCompare(a.d || ''); }).slice(0, 3);
     return el('section', { class: 'mtw-home__section mtw-home__section--white' }, [
       el('div', { class: 'mtw-home__wrap' }, [
-        head('Latest', 'Latest Stories', map, 'All Stories on the Map →'),
+        head('From the Substack', 'Latest Stories', 'https://mainetheway.substack.com', 'Read on Substack →'),
         el('div', { class: 'mtw-home__grid mtw-home__grid--3' }, picks.map(function (s) {
-          var ext = !/mainetheway\.com/.test(s.u);
-          return el('a', { class: 'mtw-home__story', href: s.u, target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, [
-            el('div', { class: 'mtw-home__story-img' }, [el('img', { src: sized(s.im, 1000), alt: '', loading: 'lazy' })]),
-            el('p', { class: 'mtw-home__meta' }, [el('span', { class: 'mtw-home__meta-type', text: TYPE_LABEL[s.s] }), ' · ' + fmtDate(s.d)]),
-            el('h3', { class: 'mtw-home__h3', text: s.t }),
-            el('p', { class: 'mtw-home__place', text: s.p })
+          return el('a', { class: 'mtw-home__story', href: s.u, target: '_blank', rel: 'noopener' }, [
+            el('div', { class: 'mtw-home__story-img' }, [el('img', { src: s.im, alt: '', loading: 'lazy' })]),
+            el('p', { class: 'mtw-home__meta' }, [el('span', { class: 'mtw-home__meta-type', text: 'MTW Substack' }), ' · ' + fmtDate(s.d) + (s.paid ? ' · Paid' : '')]),
+            el('h3', { class: 'mtw-home__h3', text: s.t })
           ]);
         }))
       ])
@@ -130,7 +125,8 @@
     root.appendChild(top); root.appendChild(mid); root.appendChild(bottom);
     var st = el('div', {}), sh = el('div', {});
     bottom.appendChild(st); bottom.appendChild(sh);
-    fetch(root.getAttribute('data-stories')).then(function (r) { return r.json(); })
+    var subUrl = root.getAttribute('data-substack') || (root.getAttribute('data-stories') || '').replace('stories.json', 'substack-latest.json');
+    fetch(subUrl).then(function (r) { return r.json(); })
       .then(function (list) { st.appendChild(stories(list, map)); }).catch(function () {});
     fetch('/shop?format=json').then(function (r) { return r.json(); })
       .then(function (j) { sh.appendChild(shopSections(j.items || [])); }).catch(function () {});
