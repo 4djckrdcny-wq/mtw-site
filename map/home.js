@@ -2,7 +2,7 @@
  * Maine the Way — homepage sections.
  * Mount: <div id="mtw-home" data-stories="…/stories.json" data-map="/map-test"
  *             data-hero="https://images.squarespace-cdn.com/…jpg"></div>
- * Builds: hero, Latest Stories (from stories.json), In Print and From the Shop
+ * Builds: hero, Latest Stories (newest Substack and blog posts from stories.json), In Print and From the Shop
  * (both live from the Squarespace shop, so prices and stock stay current).
  * The map teaser is its own component (teaser.js) and sits between hero and stories.
  */
@@ -48,7 +48,7 @@
     var img = root.getAttribute('data-hero');
     var map = root.getAttribute('data-map') || '/map';
     return el('section', { class: 'mtw-home__hero' }, [
-      img ? el('img', { class: 'mtw-home__hero-img', src: sized(img, 2500), alt: '', fetchpriority: 'high' }) : null,
+      img ? el('img', { class: 'mtw-home__hero-img', src: sized(img, 2500), alt: '', fetchpriority: 'high', style: 'object-position:' + (root.getAttribute('data-hero-focus') || 'center 22%') }) : null,
       el('div', { class: 'mtw-home__hero-shade' }),
       el('div', { class: 'mtw-home__hero-copy' }, [
         el('p', { class: 'mtw-home__kicker mtw-home__kicker--light', text: 'Stories and Photography From Across Maine' }),
@@ -64,10 +64,10 @@
 
   function stories(list, map) {
     var per = {}, picks = [];
-    list.filter(function (s) { return s.s !== 'Print' && s.u && s.im; })
+    list.filter(function (s) { return (s.s === 'Substack' || s.s === 'Blog') && s.u && s.im; })
       .sort(function (a, b) { return (b.d || '').localeCompare(a.d || ''); })
       .forEach(function (s) {
-        if (picks.length < 3 && (per[s.s] || 0) < 2) { per[s.s] = (per[s.s] || 0) + 1; picks.push(s); }
+        if (picks.length < 3) { per[s.s] = (per[s.s] || 0) + 1; picks.push(s); }
       });
     return el('section', { class: 'mtw-home__section mtw-home__section--white' }, [
       el('div', { class: 'mtw-home__wrap' }, [
@@ -102,7 +102,7 @@
     var print = PRINT.map(function (s) { return bySlug[s]; }).filter(Boolean);
     var goods = items.filter(function (i) { return !SKIP_SHOP.test(i.urlId || i.fullUrl); }).slice(0, 4);
     var out = document.createDocumentFragment();
-    if (print.length) out.appendChild(el('section', { class: 'mtw-home__section mtw-home__section--sky' }, [
+    if (print.length) out.appendChild(el('section', { class: 'mtw-home__section mtw-home__section--white mtw-home__section--print' }, [
       el('div', { class: 'mtw-home__wrap' }, [
         head('In Print', 'The Print Archive', '/shop', 'Shop All Issues →'),
         el('div', { class: 'mtw-home__grid mtw-home__grid--4' }, print.map(product))
