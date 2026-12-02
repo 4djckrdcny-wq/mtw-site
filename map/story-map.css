@@ -85,3 +85,7 @@
 .mtw-map__list-place { font-size: 10px; color: var(--mtw-muted); text-align: right; }
 .mtw-map__swatch { width: 10px; height: 10px; }
 .mtw-map__chip .mtw-map__swatch { width: 12px; height: 12px; }
+
+/* Region buttons sit with the other filters (Dec 2, 2026) */
+.mtw-map__chip--region { border-color: var(--mtw-blueberry); color: var(--mtw-blueberry); }
+.mtw-map__chip--region.is-on { background: var(--mtw-blueberry); border-color: var(--mtw-blueberry); color: var(--mtw-white); }

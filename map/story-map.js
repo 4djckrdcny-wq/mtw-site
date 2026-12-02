@@ -89,7 +89,7 @@
     this.root.innerHTML = '';
     this.typeRow = el('div', { class: 'mtw-map__filters', role: 'group', 'aria-label': 'Filter by story type' });
     this.subjectRow = el('div', { class: 'mtw-map__filters', role: 'group', 'aria-label': 'Filter by subject' });
-    this.viewRow = el('div', { class: 'mtw-map__views', role: 'group', 'aria-label': 'Zoom to a region' });
+    this.viewRow = el('div', { class: 'mtw-map__filters mtw-map__filters--regions', role: 'group', 'aria-label': 'Zoom to a region' });
     this.svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Map of Maine showing story locations' });
     this.layers = {};
     [['nb', 'mtw-map__neighbors'], ['me', 'mtw-map__maine'], ['lk', 'mtw-map__lakes'], ['rv', 'mtw-map__rivers']].forEach(function (l) {
@@ -100,9 +100,9 @@
     this.card = el('article', { class: 'mtw-map__card' });
     this.count = el('div', { class: 'mtw-map__count' });
     this.list = el('ul', { class: 'mtw-map__list' });
-    this.root.appendChild(el('div', { class: 'mtw-map__controls' }, [this.typeRow, this.subjectRow]));
+    this.root.appendChild(el('div', { class: 'mtw-map__controls' }, [this.typeRow, this.viewRow, this.subjectRow]));
     this.root.appendChild(el('div', { class: 'mtw-map__body' }, [
-      el('div', { class: 'mtw-map__panel' }, [this.viewRow, this.stage]),
+      el('div', { class: 'mtw-map__panel' }, [this.stage]),
       el('aside', { class: 'mtw-map__aside' }, [this.card, el('div', {}, [this.count, this.list])])
     ]));
   };
@@ -141,7 +141,7 @@
     this.viewRow.innerHTML = '';
     VIEWS.forEach(function (v) {
       var on = v[0] === vw[0];
-      self.viewRow.appendChild(el('button', { type: 'button', class: 'mtw-map__view' + (on ? ' is-on' : ''), 'aria-pressed': String(on), text: v[1], onclick: function () { self.set({ view: v[0] }); } }));
+      self.viewRow.appendChild(el('button', { type: 'button', class: 'mtw-map__chip mtw-map__chip--region' + (on ? ' is-on' : ''), 'aria-pressed': String(on), text: v[1], onclick: function () { self.set({ view: v[0] }); } }));
     });
 
     // place stories
