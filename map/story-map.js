@@ -186,7 +186,13 @@
     this.card.innerHTML = '';
     if (sel) {
       var t = TYPES[sel.s];
-      this.card.appendChild(el('div', { class: 'mtw-map__photo' }));
+      var photo = el('div', { class: 'mtw-map__photo' + (sel.s === 'Print' ? ' is-cover' : '') });
+      if (sel.im) {
+        var img = el('img', { src: sel.im, alt: '', loading: 'lazy', decoding: 'async' });
+        img.onerror = function () { this.remove(); };
+        photo.appendChild(img);
+      }
+      this.card.appendChild(sel.live ? el('a', { class: 'mtw-map__photo-link', href: sel.u, target: sel.s === 'Print' ? '_self' : '_blank', rel: 'noopener', 'aria-hidden': 'true', tabindex: '-1' }, [photo]) : photo);
       this.card.appendChild(el('div', { class: 'mtw-map__card-body' }, [
         el('div', { class: 'mtw-map__meta mtw-map__meta--accent' }, [el('span', { class: 'mtw-map__swatch', style: 'background:' + t.c + ';border-color:' + (t.b === '#FFFFFF' ? t.c : t.b) }), el('span', { text: sel.where })]),
         el('h2', { class: 'mtw-map__title', text: sel.t }),
