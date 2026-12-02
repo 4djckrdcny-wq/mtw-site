@@ -46,3 +46,12 @@
   .mtw-teaser { grid-template-columns: 1fr; gap: 36px; }
   .mtw-teaser__map { max-width: 420px; }
 }
+
+/* Squarespace wrapper: let the teaser fill its section edge to edge */
+.page-section:has(#mtw-map-teaser) { padding: 0 !important; min-height: 0 !important; }
+.page-section:has(#mtw-map-teaser) .section-background { background: #283344 !important; }
+.page-section:has(#mtw-map-teaser) .content-wrapper { padding: 0 !important; max-width: none !important; }
+.page-section:has(#mtw-map-teaser) .content { width: 100% !important; }
+.fluid-engine:has(#mtw-map-teaser) { display: block !important; }
+.fe-block:has(#mtw-map-teaser) { grid-area: auto !important; width: 100% !important; }
+.sqs-block:has(#mtw-map-teaser), .sqs-block:has(#mtw-map-teaser) .sqs-block-content { padding: 0 !important; }
