@@ -1,28 +1,35 @@
-"""Write map/data/substack-latest.json: the newest public MTW Substack posts.
-Run daily by .github/workflows/substack.yml so the homepage stays current."""
-import json, os, urllib.parse, urllib.request
+"""Write map/data/substack-latest.json: the newest MTW Substack posts.
+Run daily by .github/workflows/substack.yml so the homepage stays current.
+Reads the public RSS feed (Substack blocks its JSON API from GitHub's servers)."""
+import email.utils, json, os, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
 
-API = 'https://mainetheway.substack.com/api/v1/posts?limit=12'
-req = urllib.request.Request(API, headers={'User-Agent': 'Mozilla/5.0 (mtw-site refresh)'})
-posts = json.load(urllib.request.urlopen(req, timeout=30))
-if isinstance(posts, dict):
-    posts = posts.get('posts', [])
+FEED = 'https://mainetheway.substack.com/feed'
+req = urllib.request.Request(FEED, headers={'User-Agent': 'Mozilla/5.0 (compatible; mtw-site feed reader)'})
+root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
 
 def cover_url(c):
     if not c:
         return ''
-    raw = c
-    if 'substackcdn.com/image/fetch/' in c:
-        raw = urllib.parse.unquote(c[c.index('/https') + 1:])
+    raw = urllib.parse.unquote(c[c.index('/https') + 1:]) if 'substackcdn.com/image/fetch/' in c else c
     return 'https://substackcdn.com/image/fetch/w_1000,c_limit,f_auto,q_auto:good/' + urllib.parse.quote(raw, safe='')
 
-out = [{'t': p.get('title', ''),
-        'u': p.get('canonical_url') or 'https://mainetheway.substack.com/p/' + p.get('slug', ''),
-        'd': (p.get('post_date') or '')[:10],
-        'im': cover_url(p.get('cover_image')),
-        'paid': p.get('audience') == 'only_paid'} for p in posts if p.get('title')]
+out = []
+for item in root.iter('item'):
+    title = (item.findtext('title') or '').strip()
+    link = (item.findtext('link') or '').strip()
+    if not title or not link:
+        continue
+    date = item.findtext('pubDate') or ''
+    try:
+        date = email.utils.parsedate_to_datetime(date).date().isoformat()
+    except (TypeError, ValueError):
+        date = ''
+    enc = item.find('enclosure')
+    out.append({'t': title, 'u': link, 'd': date, 'im': cover_url(enc.get('url') if enc is not None else '')})
+out = out[:12]
 if not out:
-    raise SystemExit('No posts returned; leaving the old file in place.')
+    raise SystemExit('No posts in the feed; leaving the old file in place.')
 path = os.path.join(os.path.dirname(__file__), '..', 'map', 'data', 'substack-latest.json')
 json.dump(out, open(path, 'w'), ensure_ascii=False, indent=1)
-print(f'Wrote {len(out)} posts')
+print(f'Wrote {len(out)} posts; newest: {out[0]["t"]} ({out[0]["d"]})')
