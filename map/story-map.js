@@ -186,7 +186,7 @@
     this.card.innerHTML = '';
     if (sel) {
       var t = TYPES[sel.s];
-      var photo = el('div', { class: 'mtw-map__photo' + (sel.s === 'Print' ? ' is-cover' : '') });
+      var photo = el('div', { class: 'mtw-map__photo' + (sel.s === 'Print' && /squarespace/.test(sel.im || '') ? ' is-cover' : '') });
       if (sel.im) {
         var img = el('img', { src: /squarespace-cdn\.com/.test(sel.im) ? sel.im.split('?')[0] + '?format=750w' : sel.im, alt: '', loading: 'lazy', decoding: 'async' });
         img.onerror = function () { this.remove(); };
