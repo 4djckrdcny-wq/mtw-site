@@ -6,7 +6,7 @@
   --mtw-pine: #2C3529; --mtw-muted: #5E6470;
   --mtw-head: "proxima-nova-extra-condensed", "Barlow Condensed", "Arial Narrow", sans-serif;
   --mtw-sub: "courier-prime", "Courier Prime", "Courier New", monospace;
-  --mtw-body: "gibson", "Figtree", "Gill Sans", sans-serif;
+  --mtw-body: "canada-type-gibson", "Figtree", "Gill Sans", sans-serif;
   font-family: var(--mtw-body); letter-spacing: .025em; color: var(--mtw-black);
   display: flex; flex-direction: column; gap: 18px;
 }
