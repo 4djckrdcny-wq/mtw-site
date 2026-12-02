@@ -1,0 +1,18 @@
+name: Refresh Substack posts
+on:
+  schedule:
+    - cron: '17 11 * * *'   # daily, about 6:17 a.m. Eastern
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/substack_latest.py
+      - run: |
+          git config user.name "mtw-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add map/data/substack-latest.json
+          git diff --cached --quiet || (git commit -m "Refresh Substack posts" && git push)

@@ -50,7 +50,7 @@
 .mtw-home__section { padding: clamp(56px, 8vw, 104px) 0; }
 .mtw-home__section--white { background: var(--h-white); }
 .mtw-home__section--sky { background: var(--h-sky); }
-.mtw-home__section--print + .mtw-home__section--white { border-top: 1px solid var(--h-smoke); }
+.mtw-home__section--print, .mtw-home__section--print + .mtw-home__section--white { border-top: 1px solid var(--h-smoke); }
 .mtw-home__wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--h-pad); }
 .mtw-home__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; margin-bottom: clamp(28px, 4vw, 44px); }
 .mtw-home__grid { display: grid; gap: clamp(20px, 2.5vw, 32px); }
